@@ -1,0 +1,14 @@
+flowchart LR
+    A["Documents Bruts<br/>(32 PDF & PNG)"] --> B["Extraction Hybride"]
+    B --> B1["PyMuPDF<br/>(Texte & Tableaux)"]
+    B --> B2["Tesseract OCR<br/>(3 PDF scannés)"]
+    B1 --> C["Découpage en Passages<br/>& Éléments Visuels"]
+    B2 --> C
+    C --> D["Enrichissement Métadonnées<br/>(document_id, page, figure,<br/>equipement_id, groupe_acces)"]
+    D --> E["Vectorisation Multimodale"]
+    E --> E1["BGE-M3 Dense + Sparse<br/>(Texte)"]
+    E --> E2["Encodeur CLIP Multilingue<br/>(Images & Schémas)"]
+    E1 --> F["Index Vectoriel Qdrant"]
+    E2 --> F
+    D --> G["Métadonnées PostgreSQL"]
+    A --> H["Stockage Objets MinIO"]

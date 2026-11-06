@@ -1,0 +1,59 @@
+flowchart TD
+    subgraph UI ["Interface Web (Streamlit)"]
+        A["Opérateur / Technicien<br/>(Question + Photo)"]
+    end
+
+    subgraph API ["Passerelle API (FastAPI)"]
+        B["API Gateway<br/>Authentification JWT & RBAC"]
+        C1{"Point de Contrôle C1<br/>Vérification Droits & Groupe"}
+    end
+
+    subgraph ORCH ["Workflow Agentique (LangGraph)"]
+        D["Superviseur d'État<br/>Graphe cyclique"]
+        E["Analyse de la Demande & Photo"]
+        F["Vérification Citations & Format"]
+        C3{"Point de Contrôle C3<br/>Validation Citations Pydantic"}
+    end
+
+    subgraph RAG ["Recherche Multimodale (RAG)"]
+        G["Embeddings Texte (BGE-M3)<br/>Embeddings Image (CLIP)"]
+        H["Index Vectoriel Qdrant<br/>(Filtrage strict groupe_acces)"]
+        I["Reclassement Reranker<br/>BGE-Reranker Multilingue"]
+    end
+
+    subgraph VLM ["Modèle Vision-Langage (VLM)"]
+        J["Qwen2.5-VL-7B-Instruct<br/>Quantification 4-bit (AWQ/NF4)<br/>Cible : Google Colab T4 16 Go"]
+    end
+
+    subgraph MCP ["Serveur Externe MCP (Maintenance)"]
+        K["Outil get_equipment_history()"]
+        L["Outil get_open_tickets()"]
+        M["Outil create_ticket()"]
+        C2{"Point de Contrôle C2<br/>Interruption Humaine<br/>Jeton HMAC & Idempotence"}
+    end
+
+    subgraph STORAGE ["Couche de Stockage & Traçabilité"]
+        N["MinIO (Fichiers PDF / Images)"]
+        O["PostgreSQL (Métadonnées & Audit)"]
+        P["MLflow (Tracking & Métriques)"]
+    end
+
+    A --> B
+    B --> C1
+    C1 --> D
+    D --> E
+    E --> G
+    G --> H
+    H --> I
+    I --> J
+    E --> J
+    J --> F
+    F --> C3
+    C3 -->|Citations OK| D
+    C3 -->|Incertitude / Manque| A
+    D -->|Besoin Historique| K
+    D -->|Préparation Ticket| C2
+    C2 -->|Approbation Opérateur| M
+    C2 -->|Refus / Annulation| D
+    H -.-> N
+    H -.-> O

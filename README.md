@@ -1,0 +1,25 @@
+# MaintiDoc — Livrable 1 : Cadrage, Corpus et Architecture
+
+**Module** : IA Générative Multimodale — EMSI-2026  
+**Enseignante** : Prof-MariamCHERRABI  
+**Équipe** : `BELAYACHI-IDRISSI`  
+* Membre 1 : **Belayachi** (Lead Architecture, Sécurité & Workflow Agentique)  
+* Membre 2 : **Idrissi** (Lead Modélisation, RAG & Évaluation)
+
+## 1. Objectif du projet
+MaintiDoc est un assistant documentaire multimodal et agentique conçu pour assister les techniciens de maintenance industrielle sur les lignes de conditionnement. Face à une alarme ou un voyant, l'opérateur transmet une question et une photo de terrain. L'assistant interroge un corpus technique via un RAG multimodal (BGE-M3, CLIP, Qdrant, VLM Qwen2.5-VL 4-bit) et produit des réponses sourcées avec citations exactes (document, page, figure). Il s'appuie sur LangGraph et le protocole MCP pour consulter l'historique et préparer des tickets avec validation humaine obligatoire (Human-in-the-Loop).
+
+## 2. Structure du dépôt GitHub
+maintidoc/
+├── README.md
+├── .gitignore
+├── docs/
+│   ├── diagrammes/                               # Schémas PNG et sources Mermaid (.mmd)
+│   └── L1_MaintiDoc_BELAYACHI-IDRISSI_Rapport.pdf # Rapport complet de 10 pages
+└── corpus/
+    ├── inventaire.csv                            # Registre de 32 documents (20 colonnes)
+    ├── prompts_corpus.md                         # Traçabilité des prompts P01 à P30
+    ├── documents/
+    │   ├── famille_1/                            # 13 PDF : Imprimantes CIJ et TTO
+    │   └── famille_2/                            # 13 PDF : Étiqueteuses rotatives et linéaires
+    └── images/                                   # 6 photographies industrielles PNG

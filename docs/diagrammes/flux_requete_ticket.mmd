@@ -1,0 +1,17 @@
+flowchart TD
+    A["Technicien envoie Question + Photo"] --> B["FastAPI vérifie Authentification & Rôle"]
+    B --> C["Qdrant filtre par groupe_acces autorisés"]
+    C --> D["RAG Multimodal extrait Top-K passages & schémas"]
+    D --> E{"Photo ambiguë ou<br/>sources contradictoires ?"}
+    E -->|Oui| F["Statut needs_clarification<br/>Demande de précision opérateur"]
+    E -->|Non| G["Inférence VLM Qwen2.5-VL (4-bit)"]
+    G --> H["Vérification rigoureuse des citations"]
+    H --> I{"Ticket de maintenance<br/>demandé ?"}
+    I -->|Non| J["Réponse technique sourcée Pydantic"]
+    I -->|Oui| K["Génération Brouillon de Ticket (Draft)"]
+    K --> L["Interruption LangGraph (Checkpoint)"]
+    L --> M["Affichage sur Streamlit & Jeton HMAC généré"]
+    M --> N{"Approbation de<br/>l'opérateur ?"}
+    N -->|Refus / Modification| O["Annulation ou Nouveau brouillon"]
+    N -->|Approuvé| P["Appel MCP create_ticket()<br/>(Jeton HMAC + Clé Idempotence)"]
+    P --> Q["Ticket créé dans la GMAO & Confirmation"]
