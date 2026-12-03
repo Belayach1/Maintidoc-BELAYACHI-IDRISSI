@@ -1,0 +1,6 @@
+id,titre,auteurs_ou_organisation,annee,type,url,utilisation_dans_la_veille
+S01,Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,Lewis et al.,2020,article scientifique,https://arxiv.org/abs/2005.11401,Architecture RAG et séparation mémoire paramétrique/non paramétrique
+S02,Filtering,Qdrant,2026,documentation officielle,https://qdrant.tech/documentation/search/filtering/,Filtres de payload et clauses must/should/must_not
+S03,Indexing,Qdrant,2026,documentation officielle,https://qdrant.tech/documentation/manage-data/indexing/,Indexation des champs de métadonnées filtrés
+S04,BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models,Thakur et al.,2021,article scientifique,https://arxiv.org/abs/2104.08663,Évaluation sur des tâches et domaines variés
+S05,Lost in the Middle: How Language Models Use Long Contexts,Liu et al.,2023,article scientifique,https://arxiv.org/abs/2307.03172,Organisation et longueur du contexte transmis au modèle
