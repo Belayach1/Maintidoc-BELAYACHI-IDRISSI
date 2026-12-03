@@ -1,0 +1,22 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: maintidoc-api
+    restart: unless-stopped
+    working_dir: /app
+    command: ["uvicorn", "src.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    env_file:
+      - .env
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      MAINTIDOC_CORPUS_ROOT: /app/corpus
+      MAINTIDOC_PROCESSED_ROOT: /app/data/processed
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - .:/app
+    depends_on:
+      qdrant:
+        condition: service_started

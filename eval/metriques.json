@@ -1,0 +1,26 @@
+{
+  "generated_at_utc": "2026-12-03T16:28:52.288489+00:00",
+  "questions": 20,
+  "runs": 40,
+  "photo_questions": 6,
+  "ambiguous_or_contradictory_questions": 4,
+  "retrieval_limit": 10,
+  "definitions": {
+    "recall_at_5": "Fraction of questions with at least one expected document/page/photo among the first five results.",
+    "mrr_at_10": "Mean reciprocal rank of the first expected document/page/photo among the first ten results; zero if absent."
+  },
+  "configurations": {
+    "text-only": {
+      "recall_at_5": 0.9,
+      "mrr_at_10": 0.784722,
+      "mean_latency_seconds": 1.887,
+      "questions_hit_at_5": 18
+    },
+    "multimodal": {
+      "recall_at_5": 0.9,
+      "mrr_at_10": 0.574583,
+      "mean_latency_seconds": 0.941,
+      "questions_hit_at_5": 18
+    }
+  }
+}

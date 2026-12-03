@@ -1,1 +1,17 @@
 .env
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Données générées
+data/
+
+# Sauvegardes locales
+corpus_backup_*/

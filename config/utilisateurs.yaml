@@ -1,0 +1,23 @@
+# Utilisateurs de démonstration. Les secrets ne sont jamais stockés dans ce fichier.
+# Chaque token_env référence une variable du fichier .env local (non versionné).
+utilisateurs:
+  technicien_impression:
+    nom: "Technicien impression (démo)"
+    groupes:
+      - techniciens_impression
+    token_env: MAINTIDOC_TOKEN_TECH_IMPRESSION
+    actif: true
+
+  technicien_etiquetage:
+    nom: "Technicien étiquetage (démo)"
+    groupes:
+      - techniciens_etiquetage
+    token_env: MAINTIDOC_TOKEN_TECH_ETIQUETAGE
+    actif: true
+
+  responsable:
+    nom: "Responsable maintenance (démo)"
+    groupes:
+      - responsables
+    token_env: MAINTIDOC_TOKEN_RESPONSABLE
+    actif: true

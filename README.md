@@ -23,3 +23,20 @@ maintidoc/
     │   ├── famille_1/                            # 13 PDF : Imprimantes CIJ et TTO
     │   └── famille_2/                            # 13 PDF : Étiqueteuses rotatives et linéaires
     └── images/                                   # 6 photographies industrielles PNG
+
+## 3. Livrable 2 : système fonctionnel
+
+Le Livrable 2 ajoute l'ingestion, l'indexation texte et images dans Qdrant, la recherche textuelle/visuelle/multimodale, le contrôle d'accès et l'évaluation sur 20 questions. La génération par modèle vision-langage n'est pas incluse dans ce livrable.
+
+### Reproduire les tests et l'évaluation
+
+Depuis le conteneur applicatif :
+
+```bash
+python -m pytest -q
+python scripts/evaluer_recherche.py
+```
+
+La suite vérifiée contient 39 tests. L'évaluation corrigée écrit `eval/resultats_evaluation_corriges.csv` et `eval/metriques_corrigees.json` sans écraser les résultats bruts historiques.
+
+Le rapport L2 est disponible dans `docs/L2_MaintiDoc_BELAYACHI-IDRISSI_Rapport.pdf` et sa source Markdown dans le même dossier. Les résultats, le benchmark des outils et la veille sont conservés dans `eval/` et `docs/veille/`.
